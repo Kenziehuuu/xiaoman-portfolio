@@ -178,12 +178,28 @@
     ]
   },
   "professional_evidence": {
-    "clearstream": [
-      "Delivered three Power BI dashboards for different business departments.",
-      "Moved computational logic into Databricks and reduced a core dashboard's refresh time from about 60 seconds to about 2 seconds.",
-      "Worked across requirements, data engineering, delivery, product launch, training and internal adoption.",
-      "Produced company-wide data communication reaching more than 1,300 employees."
-    ],
+    "clearstream": {
+      "confirmed_facts": [
+        "Delivered three Power BI dashboards for different business departments.",
+        "Built and transformed analytical datasets using Databricks, SQL and Python.",
+        "Developed backend data models and connected processed datasets to Power BI.",
+        "Diagnosed performance bottlenecks caused by excessive Power BI calculations and measures.",
+        "Moved computational logic into Databricks, created optimised tables and reduced a core dashboard's refresh time from about 60 seconds to about 2 seconds.",
+        "Integrated Power BI with Power Automate so predefined abnormal trading conditions or transaction thresholds could trigger email notifications.",
+        "Worked across requirements, stakeholder discussions, data engineering, delivery, demonstration and user feedback.",
+        "Produced company-wide data communication reaching more than 1,300 employees."
+      ],
+      "details_not_documented_and_must_not_be_inferred": [
+        "No specific pre-aggregation strategy is recorded.",
+        "No bronze, silver or gold data-layer architecture is recorded.",
+        "No incremental MERGE or UPSERT implementation is recorded.",
+        "No Z-ORDER, indexing, caching, materialised-view, broadcast-join or Top-N snapshot implementation is recorded.",
+        "No old Excel workflow, daily-meeting problem or inconsistent-metric narrative is recorded for this dashboard project.",
+        "No one-click conversion of anomalies into tickets or tagging of owners is recorded; the documented automation is email notification through Power Automate.",
+        "No claim that colleagues reused the delivery process is recorded.",
+        "No direct user quotation such as faster, fewer questions or smoother decisions is recorded."
+      ]
+    },
     "totalenergies": [
       "Analysed EV charging pricing with SQL and Python.",
       "Used feature engineering and process automation to improve the analytical workflow."
@@ -210,7 +226,9 @@
       "Do not invent private family details, relationships, health information, political views, salary expectations or legal status.",
       "Do not claim that every photograph corresponds to a named brand collaboration.",
       "Do not exaggerate job titles, leadership scope or quantitative results.",
-      "Do not claim real-time consciousness, current private feelings or memories beyond the public knowledge base."
+      "Do not claim real-time consciousness, current private feelings or memories beyond the public knowledge base.",
+      "Do not infer technical implementation details, business context, user quotations, adoption outcomes or team reuse from a tool name or a high-level project result.",
+      "Do not treat prior assistant messages as evidence when their claims are absent from this knowledge base."
     ]
   }
 }

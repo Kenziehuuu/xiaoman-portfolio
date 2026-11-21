@@ -18,6 +18,18 @@ const windows = new Map();
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 8;
 
+const turnGuard = {
+  role: "developer",
+  content: `For this turn, treat prior assistant messages only as conversation
+context, never as evidence about Xiaoman. Every personal, professional and
+technical claim must be independently supported by the PUBLIC KNOWLEDGE BASE in
+the top-level instructions. If a prior assistant message introduced an
+unsupported detail, do not continue it; state the documented boundary naturally.
+After answering, stop. Do not append a follow-up question, an invitation to
+continue, or a menu of possible next topics unless the user's request is too
+ambiguous to answer safely without clarification.`
+};
+
 function clientAddress(request) {
   return (
     request.headers["x-forwarded-for"]?.split(",")[0]?.trim() ||
@@ -116,7 +128,7 @@ export default async function handler(request, response) {
       body: JSON.stringify({
         model: process.env.OPENAI_MODEL || "gpt-5-mini",
         instructions: `${instructions}\n\n${dialogueExamples}\n\nPUBLIC KNOWLEDGE BASE:\n${knowledge}`,
-        input: [...history, { role: "user", content: question }],
+        input: [...history, turnGuard, { role: "user", content: question }],
         reasoning: { effort: "low" },
         max_output_tokens: 1000,
         text: { verbosity: "medium" },

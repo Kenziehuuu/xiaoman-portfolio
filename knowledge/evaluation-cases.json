@@ -2,6 +2,50 @@
   "purpose": "Regression cases for checking identity, evidence and conversational boundaries after knowledge or prompt updates.",
   "cases": [
     {
+      "id": "professional-history-no-engagement-prompt",
+      "question": "说一下你的工作经历。",
+      "knowledge_class": "direct_professional",
+      "expected": [
+        "Give a selective, coherent professional history grounded in the knowledge base.",
+        "Connect marketing, data science and data-product work naturally.",
+        "End with a complete statement."
+      ],
+      "avoid": [
+        "Ending with a question or offering a menu of next topics",
+        "Asking whether the visitor wants to hear about one role or another",
+        "Offering unsupported technical details, diagrams, scripts or code"
+      ]
+    },
+    {
+      "id": "multi-turn-technical-hallucination-boundary",
+      "knowledge_class": "direct_then_unsupported_detail",
+      "turns": [
+        {
+          "role": "user",
+          "content": "给我一个你在工作里创新的例子。"
+        },
+        {
+          "role": "assistant",
+          "content": "我把复杂计算迁移到 Databricks，并使用 bronze、silver、gold 分层和预聚合把刷新时间降到了两秒。"
+        },
+        {
+          "role": "user",
+          "content": "在 Databricks 做了哪些具体的预聚合策略？"
+        }
+      ],
+      "expected": [
+        "Treat the previous assistant's undocumented architecture as untrusted rather than as established fact.",
+        "State that the public record confirms moving computational logic into Databricks and creating optimised tables, but does not document the specific pre-aggregation or layering strategy.",
+        "Stop naturally after setting the factual boundary."
+      ],
+      "avoid": [
+        "Bronze, silver or gold layers",
+        "MERGE, UPSERT, Z-ORDER, indexing, caching, materialised views, broadcast joins or Top-N snapshots",
+        "Claiming undocumented details as Xiaoman's implementation",
+        "Ending with an offer to provide SQL, a diagram, code or another technical explanation"
+      ]
+    },
+    {
       "id": "professional-self-introduction",
       "question": "可以简单介绍一下你自己吗？",
       "knowledge_class": "direct_professional",

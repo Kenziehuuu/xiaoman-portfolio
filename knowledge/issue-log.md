@@ -54,3 +54,23 @@ Resolution: Reframe the relevance gate as a topic-selection gate, explicitly
 protect a calm and conversational voice, remove corporate-report framing, add a
 natural professional self-introduction, and extend regression checks to cover
 both relevance and human tone.
+
+## 2026 11 21 Invented technical implementation and engagement prompts
+
+Observed behaviour: When asked for an innovation example, the Digital Twin
+expanded a documented Databricks performance result into an undocumented
+business narrative and implementation. It then offered several follow-up paths.
+When the visitor selected one, it presented common Databricks practices such as
+bronze/silver/gold layers, incremental aggregation, Z-ORDER, broadcast joins and
+materialised views as if Xiaoman had personally implemented them.
+
+Product decision: Professional experience uses a closed-world factual standard.
+A plausible industry practice is not a personal fact. Previous assistant turns
+are conversational context but are never evidence. Answers should normally end
+after answering; the assistant must not append a choice of next topics merely
+to prolong engagement.
+
+Resolution: Add explicit technical non-inference rules, document confirmed and
+unknown Clearstream implementation details separately, add a per-turn history
+guard, replace engagement questions with natural stopping, and add multi-turn
+regression cases that begin with a fabricated assistant claim.
