@@ -117,3 +117,26 @@ resetButton.addEventListener("click", () => {
 });
 
 renderHistory();
+
+const gallery = document.querySelector('.creative-archive');
+const slides = [...gallery.querySelectorAll('figure')];
+const galleryButtons = [...document.querySelectorAll('[data-gallery-step]')];
+let galleryIndex = 0;
+function updateGallery() {
+ galleryIndex = slides.reduce((best, slide, index) => Math.abs(slide.offsetLeft - gallery.offsetLeft - gallery.scrollLeft) < Math.abs(slides[best].offsetLeft - gallery.offsetLeft - gallery.scrollLeft) ? index : best, 0);
+ document.querySelector('#gallery-count').textContent = `${String(galleryIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+ galleryButtons.forEach(button => button.disabled = Number(button.dataset.galleryStep) < 0 ? gallery.scrollLeft <= 2 : gallery.scrollLeft >= gallery.scrollWidth - gallery.clientWidth - 2);
+}
+function moveGallery(step) {
+ const target = slides[Math.max(0, Math.min(slides.length - 1, galleryIndex + step))];
+ gallery.scrollTo({left: target.offsetLeft - gallery.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+galleryButtons.forEach(button => button.addEventListener('click', () => moveGallery(Number(button.dataset.galleryStep))));
+gallery.addEventListener('keydown', event => {
+ if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); moveGallery(event.key === 'ArrowRight' ? 1 : -1); }
+});
+gallery.addEventListener('scroll', updateGallery, { passive: true });
+window.addEventListener('resize', updateGallery);
+updateGallery();
+
+document.querySelector('#reset-product-demo')?.addEventListener('click', () => { const frame = document.querySelector('.original-demo iframe'); frame.src = frame.getAttribute('src'); });
