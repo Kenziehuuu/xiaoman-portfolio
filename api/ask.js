@@ -126,7 +126,7 @@ export default async function handler(request, response) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-5-mini",
+        model: process.env.OPENAI_MODEL || "gpt-5.4-mini",
         instructions: `${instructions}\n\n${dialogueExamples}\n\nPUBLIC KNOWLEDGE BASE:\n${knowledge}`,
         input: [...history, turnGuard, { role: "user", content: question }],
         reasoning: { effort: "low" },
